@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Application of Statistics in AI / ML</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Subtle animated pulse for AI/ML chip traces */
+    @keyframes chipPulse {
+      0%, 100% { opacity: 0.45; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.06); }
+    }
+    .chip-glow {
+      animation: chipPulse 2.8s ease-in-out infinite;
+    }
+    /* Smooth range slider styling */
+    input[type="range"] {
+      accent-color: #2563eb;
+    }
+    .dark input[type="range"] {
+      accent-color: #60a5fa;
+    }
+    /* Clean formula presentation */
+    .math-formula {
+      font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
+      letter-spacing: 0.02em;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 font-sans antialiased">
+
+  <!-- Sticky Top Navigation -->
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-white/85 dark:bg-slate-900/85 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2.5 font-extrabold text-lg tracking-tight text-slate-900 dark:text-white shrink-0">
+        <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center text-xs font-mono shadow-sm">AI</span>
+        <span class="hidden sm:inline">Stats in AI / ML</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-5 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="#data-analysis" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Analysis</a>
+        <a href="#model-evaluation" class="hover:text-purple-600 dark:hover:text-purple-400 transition">Evaluation</a>
+        <a href="#uncertainty" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition">Bayes</a>
+        <a href="#regression" class="hover:text-amber-600 dark:hover:text-amber-400 transition">Regression</a>
+        <a href="#pipeline" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Pipeline</a>
+        <a href="#distributions" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Distributions</a>
+        <a href="#cheatsheet" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Formulas</a>
+        <a href="#quiz" class="hover:text-rose-600 dark:hover:text-rose-400 transition">Quiz</a>
+      </nav>
+
+      <!-- Dark/Light Mode Toggle -->
+      <button id="themeToggle" type="button" aria-label="Toggle dark mode"
+        class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-300 transition shadow-sm border border-slate-200 dark:border-slate-700 flex items-center gap-2 text-xs font-semibold">
+        <svg id="sunIcon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+        </svg>
+        <svg id="moonIcon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+        </svg>
+        <span id="themeLabel">Dark</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+
+    <!-- 1. Hero Section -->
+    <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-700 text-white shadow-xl p-8 sm:p-12 lg:p-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-8 space-y-4">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 border border-white/25 text-xs font-semibold tracking-wider uppercase">
+            <span class="w-2 h-2 rounded-full bg-amber-300 animate-ping"></span>
+            Interactive Infographic Guide
+          </div>
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+            Application of Statistics in AI / ML
+          </h1>
+          <p class="text-blue-100 text-base sm:text-lg max-w-2xl leading-relaxed">
+            Explore how statistical foundations drive data analysis, model evaluation, probabilistic inference, and regression modeling in modern Artificial Intelligence and Machine Learning.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="#data-analysis" class="px-5 py-2.5 rounded-xl bg-white text-indigo-700 font-semibold text-sm hover:bg-blue-50 transition shadow-md">
+              Try Interactive Calculators
+            </a>
+            <a href="#quiz" class="px-5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white font-semibold text-sm transition">
+              Take the 5-Question Quiz
+            </a>
+          </div>
+        </div>
+
+        <!-- Animated AI/ML Chip SVG -->
+        <div class="lg:col-span-4 flex justify-center">
+          <div class="relative w-48 h-48 sm:w-56 sm:h-56 flex items-center justify-center">
+            <div class="absolute inset-0 rounded-full bg-amber-300/20 blur-2xl chip-glow"></div>
+            <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-2xl relative z-10">
+              <!-- Pins Top/Bottom -->
+              <g stroke="#e0e7ff" stroke-width="4" stroke-linecap="round">
+                <line x1="65" y1="20" x2="65" y2="50" />
+                <line x1="100" y1="12" x2="100" y2="50" />
+                <line x1="135" y1="20" x2="135" y2="50" />
+                <line x1="65" y1="150" x2="65" y2="180" />
+                <line x1="100" y1="150" x2="100" y2="188" />
+                <line x1="135" y1="150" x2="135" y2="180" />
+                <!-- Pins Left/Right -->
+                <line x1="20" y1="65" x2="50" y2="65" />
+                <line x1="12" y1="100" x2="50" y2="100" />
+                <line x1="20" y1="135" x2="50" y2="135" />
+                <line x1="150" y1="65" x2="180" y2="65" />
+                <line x1="150" y1="100" x2="188" y2="100" />
+                <line x1="150" y1="135" x2="180" y2="135" />
+              </g>
+              <!-- Pin Nodes -->
+              <g fill="#fde047" class="chip-glow">
+                <circle cx="65" cy="20" r="4" /><circle cx="100" cy="12" r="4.5" /><circle cx="135" cy="20" r="4" />
+                <circle cx="65" cy="180" r="4" /><circle cx="100" cy="188" r="4.5" /><circle cx="135" cy="180" r="4" />
+                <circle cx="20" cy="65" r="4" /><circle cx="12" cy="100" r="4.5" /><circle cx="20" cy="135" r="4" />
+                <circle cx="180" cy="65" r="4" /><circle cx="188" cy="100" r="4.5" /><circle cx="180" cy="135" r="4" />
+              </g>
+              <!-- Chip Outer Shell -->
+              <rect x="46" y="46" width="108" height="108" rx="20" fill="#1e1b4b" stroke="#93c5fd" stroke-width="5" />
+              <rect x="56" y="56" width="88" height="88" rx="14" fill="#312e81" stroke="#c4b5fd" stroke-width="2" />
+              <!-- Text -->
+              <text x="100" y="96" text-anchor="middle" fill="#ffffff" font-size="28" font-weight="800" font-family="Inter, sans-serif">AI</text>
+              <text x="100" y="126" text-anchor="middle" fill="#a5b4fc" font-size="22" font-weight="700" font-family="Inter, sans-serif">/ ML</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Section 1: Data Analysis & Insights -->
+    <section id="data-analysis" class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 shadow-lg border border-slate-200 dark:border-slate-800 border-t-4 border-t-blue-600">
+      <div class="flex flex-wrap items-center gap-3 mb-4">
+        <span class="px-3.5 py-1 rounded-full bg-blue-600 text-white font-bold text-sm">1</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Data Analysis &amp; Insights</h2>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5 space-y-4">
+          <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+            Statistics helps to find patterns, central tendencies, and trends in raw data before feeding it into machine learning algorithms.
+          </p>
+          <div class="p-5 rounded-2xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800/60 text-center">
+            <div class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-2">Mean Formula</div>
+            <div class="math-formula text-2xl sm:text-3xl font-semibold text-slate-900 dark:text-white">
+              &mu; = (1 / n) &middot; &Sigma; x<sub>i</sub>
+            </div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border-l-4 border-blue-600 text-sm text-slate-700 dark:text-slate-300">
+            <strong class="text-slate-900 dark:text-white">Example:</strong> Analyzing user behavior (average watch time, click ratings) in recommendation systems.
+          </div>
+        </div>
+
+        <!-- Interactive Mean/Median Calculator & Chart -->
+        <div class="lg:col-span-7 bg-slate-50 dark:bg-slate-800/60 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label for="dataInput" class="font-semibold text-sm text-slate-800 dark:text-slate-200">
+              Interactive Calculator (comma-separated numbers)
+            </label>
+            <button id="sampleDataBtn" type="button" class="text-xs font-semibold px-3 py-1 rounded-lg bg-blue-100 text-blue-700 hover:bg-blue-200 dark:bg-blue-900/60 dark:text-blue-300 transition">
+              Load Sample
+            </button>
+          </div>
+          <input id="dataInput" type="text" value="12, 19, 25, 22, 30, 38, 42"
+            class="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-slate-900 dark:text-white font-mono text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <div class="grid grid-cols-3 gap-3 text-center">
+            <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+              <div class="text-xs text-slate-500 dark:text-slate-400 font-medium">Mean (&mu;)</div>
+              <div id="meanOutput" class="text-xl font-bold text-blue-600 dark:text-blue-400">26.86</div>
+            </div>
+            <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+              <div class="text-xs text-slate-500 dark:text-slate-400 font-medium">Median</div>
+              <div id="medianOutput" class="text-xl font-bold text-indigo-600 dark:text-indigo-400">25.00</div>
+            </div>
+            <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+              <div class="text-xs text-slate-500 dark:text-slate-400 font-medium">Count (n)</div>
+              <div id="countOutput" class="text-xl font-bold text-slate-800 dark:text-slate-200">7</div>
+            </div>
+          </div>
+          <div class="w-full bg-white dark:bg-slate-900 rounded-xl p-3 border border-slate-200 dark:border-slate-700">
+            <canvas id="dataBarCanvas" class="w-full h-44 block"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Section 2: Model Evaluation -->
+    <section id="model-evaluation" class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 shadow-lg border border-slate-200 dark:border-slate-800 border-t-4 border-t-purple-600">
+      <div class="flex flex-wrap items-center gap-3 mb-4">
+        <span class="px-3.5 py-1 rounded-full bg-purple-600 text-white font-bold text-sm">2</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Model Evaluation</h2>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5 space-y-4">
+          <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+            Statistics is used to objectively measure classification model performance using metrics derived from the confusion matrix.
+          </p>
+          <div class="p-4 rounded-2xl bg-purple-50 dark:bg-purple-950/40 border border-purple-200 dark:border-purple-800/60 text-center space-y-3">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400 mb-1">Accuracy</div>
+              <div class="math-formula text-lg font-semibold text-slate-900 dark:text-white">
+                Accuracy = (TP + TN) / (TP + TN + FP + FN)
+              </div>
+            </div>
+            <div class="border-t border-purple-200 dark:border-purple-800/60 pt-3">
+              <div class="text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400 mb-1">F1-Score</div>
+              <div class="math-formula text-lg font-semibold text-slate-900 dark:text-white">
+                F1 = 2 &times; (Precision &times; Recall) / (Precision + Recall)
+              </div>
+            </div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border-l-4 border-purple-600 text-sm text-slate-700 dark:text-slate-300">
+            <strong class="text-slate-900 dark:text-white">Example:</strong> Checking how well a spam filter catches junk emails without blocking important ones.
+          </div>
+        </div>
+
+        <!-- Interactive Confusion Matrix Calculator -->
+        <div class="lg:col-span-7 bg-slate-50 dark:bg-slate-800/60 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 space-y-5">
+          <div class="font-semibold text-sm text-slate-800 dark:text-slate-200">Interactive Confusion Matrix Calculator</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+              <div class="flex justify-between text-xs font-semibold mb-1.5">
+                <span class="text-emerald-600 dark:text-emerald-400">True Positive (TP)</span>
+                <span id="tpVal" class="font-mono">85</span>
+              </div>
+              <input id="tpSlider" type="range" min="0" max="200" value="85" class="w-full" />
+            </div>
+            <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+              <div class="flex justify-between text-xs font-semibold mb-1.5">
+                <span class="text-blue-600 dark:text-blue-400">True Negative (TN)</span>
+                <span id="tnVal" class="font-mono">90</span>
+              </div>
+              <input id="tnSlider" type="range" min="0" max="200" value="90" class="w-full" />
+            </div>
+            <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+              <div class="flex justify-between text-xs font-semibold mb-1.5">
+                <span class="text-amber-600 dark:text-amber-400">False Positive (FP)</span>
+                <span id="fpVal" class="font-mono">10</span>
+              </div>
+              <input id="fpSlider" type="range" min="0" max="200" value="10" class="w-full" />
+            </div>
+            <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+              <div class="flex justify-between text-xs font-semibold mb-1.5">
+                <span class="text-rose-600 dark:text-rose-400">False Negative (FN)</span>
+                <span id="fnVal" class="font-mono">15</span>
+              </div>
+              <input id="fnSlider" type="range" min="0" max="200" value="15" class="w-full" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+            <div class="p-3 rounded-xl bg-purple-600 text-white shadow-sm">
+              <div class="text-xs opacity-90">Accuracy</div>
+              <div id="accOutput" class="text-xl font-bold">87.5%</div>
+            </div>
+            <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+              <div class="text-xs text-slate-500 dark:text-slate-400">Precision</div>
+              <div id="precOutput" class="text-xl font-bold text-indigo-600 dark:text-indigo-400">89.5%</div>
+            </div>
+            <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+              <div class="text-xs text-slate-500 dark:text-slate-400">Recall</div>
+              <div id="recOutput" class="text-xl font-bold text-blue-600 dark:text-blue-400">85.0%</div>
+            </div>
+            <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+              <div class="text-xs text-slate-500 dark:text-slate-400">F1-Score</div>
+              <div id="f1Output" class="text-xl font-bold text-emerald-600 dark:text-emerald-400">87.2%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Section 3: Uncertainty & Prediction -->
+    <section id="uncertainty" class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 shadow-lg border border-slate-200 dark:border-slate-800 border-t-4 border-t-emerald-600">
+      <div class="flex flex-wrap items-center gap-3 mb-4">
+        <span class="px-3.5 py-1 rounded-full bg-emerald-600 text-white font-bold text-sm">3</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Uncertainty &amp; Prediction</h2>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5 space-y-4">
+          <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+            Statistics helps AI make probabilistic predictions and update beliefs when new evidence arrives.
+          </p>
+          <div class="p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 text-center">
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-2">Bayes' Theorem</div>
+            <div class="math-formula text-xl sm:text-2xl font-semibold text-slate-900 dark:text-white">
+              P(Y | X) = [P(X | Y) &middot; P(Y)] / P(X)
+            </div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border-l-4 border-emerald-600 text-sm text-slate-700 dark:text-slate-300">
+            <strong class="text-slate-900 dark:text-white">Example:</strong> Predicting house prices with confidence intervals to quantify uncertainty.
+          </div>
+        </div>
+
+        <!-- Interactive Bayes' Theorem Calculator -->
+        <div class="lg:col-span-7 bg-slate-50 dark:bg-slate-800/60 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 space-y-4">
+          <div class="font-semibold text-sm text-slate-800 dark:text-slate-200">Interactive Bayes' Theorem Calculator</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+              <label for="priorInput" class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Prior P(Y)</label>
+              <input id="priorInput" type="number" step="0.01" min="0.01" max="1" value="0.20"
+                class="w-full px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 font-mono text-sm" />
+            </div>
+            <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+              <label for="likelihoodInput" class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Likelihood P(X|Y)</label>
+              <input id="likelihoodInput" type="number" step="0.01" min="0" max="1" value="0.80"
+                class="w-full px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 font-mono text-sm" />
+            </div>
+            <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+              <label for="evidenceInput" class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Evidence P(X)</label>
+              <input id="evidenceInput" type="number" step="0.01" min="0.01" max="1" value="0.40"
+                class="w-full px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 font-mono text-sm" />
+            </div>
+          </div>
+          <div class="p-4 rounded-xl bg-emerald-600 text-white flex flex-wrap items-center justify-between gap-2 shadow-sm">
+            <div>
+              <div class="text-xs uppercase tracking-wider opacity-90 font-semibold">Posterior Probability P(Y | X)</div>
+              <div id="bayesNote" class="text-xs opacity-85">Updated belief given observed evidence X</div>
+            </div>
+            <div id="bayesOutput" class="text-3xl font-extrabold font-mono">40.0%</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Regression Visualizers -->
+    <section id="regression" class="space-y-6">
+      <div class="text-center max-w-2xl mx-auto">
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Interactive Regression Visualizers</h2>
+        <p class="text-slate-600 dark:text-slate-400 mt-1 text-sm sm:text-base">
+          Adjust the parameters below to see how Linear and Logistic Regression models respond in real time.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Linear Regression Card -->
+        <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 shadow-lg border border-slate-200 dark:border-slate-800 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white">Linear Regression</h3>
+            <span class="math-formula px-3 py-1 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300 text-sm font-semibold">
+              y = X&beta; + &epsilon;
+            </span>
+          </div>
+          <canvas id="linearCanvas" class="w-full h-56 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 block"></canvas>
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1">
+                <span>Slope (&beta;<sub>1</sub>)</span>
+                <span id="linSlopeVal" class="font-mono text-amber-600 dark:text-amber-400">1.0</span>
+              </div>
+              <input id="linSlope" type="range" min="-2.5" max="2.5" step="0.1" value="1.0" class="w-full" />
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1">
+                <span>Intercept (&beta;<sub>0</sub>)</span>
+                <span id="linIntVal" class="font-mono text-amber-600 dark:text-amber-400">0.0</span>
+              </div>
+              <input id="linInt" type="range" min="-3" max="3" step="0.1" value="0.0" class="w-full" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Logistic Regression Card -->
+        <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 shadow-lg border border-slate-200 dark:border-slate-800 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white">Logistic Regression</h3>
+            <span class="math-formula px-3 py-1 rounded-full bg-sky-100 text-sky-800 dark:bg-sky-900/50 dark:text-sky-300 text-sm font-semibold">
+              1 / (1 + e<sup>-(w<sup>T</sup>x + b)</sup>)
+            </span>
+          </div>
+          <canvas id="logisticCanvas" class="w-full h-56 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 block"></canvas>
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1">
+                <span>Weight (w)</span>
+                <span id="logWeightVal" class="font-mono text-sky-600 dark:text-sky-400">1.5</span>
+              </div>
+              <input id="logWeight" type="range" min="-4" max="4" step="0.1" value="1.5" class="w-full" />
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1">
+                <span>Bias (b)</span>
+                <span id="logBiasVal" class="font-mono text-sky-600 dark:text-sky-400">0.0</span>
+              </div>
+              <input id="logBias" type="range" min="-4" max="4" step="0.1" value="0.0" class="w-full" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 4-Step ML Pipeline Timeline -->
+    <section id="pipeline" class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 shadow-lg border border-slate-200 dark:border-slate-800">
+      <div class="text-center max-w-2xl mx-auto mb-8">
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">4-Step ML Pipeline Timeline</h2>
+        <p class="text-slate-600 dark:text-slate-400 mt-1 text-sm">How statistics guides every stage of a machine learning workflow.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-5 relative">
+        <div class="p-5 rounded-2xl bg-blue-50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800/60">
+          <div class="w-9 h-9 rounded-xl bg-blue-600 text-white font-bold flex items-center justify-center mb-3">1</div>
+          <h3 class="font-bold text-slate-900 dark:text-white mb-1">Data Collection &amp; EDA</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300">Summarize data using mean, median, variance, and visualizations to spot outliers.</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800/60">
+          <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white font-bold flex items-center justify-center mb-3">2</div>
+          <h3 class="font-bold text-slate-900 dark:text-white mb-1">Feature Engineering</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300">Normalize scales, impute missing values, and measure feature correlations.</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-purple-50 dark:bg-purple-950/30 border border-purple-200 dark:border-purple-800/60">
+          <div class="w-9 h-9 rounded-xl bg-purple-600 text-white font-bold flex items-center justify-center mb-3">3</div>
+          <h3 class="font-bold text-slate-900 dark:text-white mb-1">Model Training &amp; Evaluation</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300">Optimize loss functions and validate performance using Accuracy, Precision, Recall, and F1.</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/60">
+          <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white font-bold flex items-center justify-center mb-3">4</div>
+          <h3 class="font-bold text-slate-900 dark:text-white mb-1">Probabilistic Inference</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300">Deploy predictions with confidence intervals and Bayes-updated probabilities.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. 4-Distribution Grid -->
+    <section id="distributions" class="space-y-6">
+      <div class="text-center max-w-2xl mx-auto">
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Common Probability Distributions</h2>
+        <p class="text-slate-600 dark:text-slate-400 mt-1 text-sm">Four fundamental distributions used across AI and Machine Learning.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Normal -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 shadow-md border border-slate-200 dark:border-slate-800 flex flex-col">
+          <svg viewBox="0 0 120 50" class="w-full h-14 mb-3 stroke-blue-600 dark:stroke-blue-400 fill-blue-100/60 dark:fill-blue-900/30" stroke-width="2.5">
+            <path d="M5,45 Q30,45 45,25 T60,6 T75,25 T115,45 Z" />
+          </svg>
+          <h3 class="font-bold text-lg text-slate-900 dark:text-white">Normal (Gaussian)</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Symmetric bell curve defined by mean and variance. Used for weight initialization and noise modeling.</p>
+        </div>
+        <!-- Bernoulli / Binomial -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 shadow-md border border-slate-200 dark:border-slate-800 flex flex-col">
+          <svg viewBox="0 0 120 50" class="w-full h-14 mb-3 fill-purple-500 dark:fill-purple-400">
+            <rect x="24" y="18" width="22" height="28" rx="4" />
+            <rect x="74" y="8" width="22" height="38" rx="4" />
+          </svg>
+          <h3 class="font-bold text-lg text-slate-900 dark:text-white">Bernoulli / Binomial</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Models binary outcomes (0/1) or successes in <em>n</em> trials. Ideal for spam detection and click-through rates.</p>
+        </div>
+        <!-- Poisson -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 shadow-md border border-slate-200 dark:border-slate-800 flex flex-col">
+          <svg viewBox="0 0 120 50" class="w-full h-14 mb-3 fill-emerald-500 dark:fill-emerald-400">
+            <rect x="12" y="28" width="12" height="18" rx="2" />
+            <rect x="30" y="10" width="12" height="36" rx="2" />
+            <rect x="48" y="16" width="12" height="30" rx="2" />
+            <rect x="66" y="26" width="12" height="20" rx="2" />
+            <rect x="84" y="34" width="12" height="12" rx="2" />
+            <rect x="102" y="40" width="12" height="6" rx="2" />
+          </svg>
+          <h3 class="font-bold text-lg text-slate-900 dark:text-white">Poisson</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Counts events occurring in a fixed interval. Used for forecasting website traffic and server requests.</p>
+        </div>
+        <!-- Uniform -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 shadow-md border border-slate-200 dark:border-slate-800 flex flex-col">
+          <svg viewBox="0 0 120 50" class="w-full h-14 mb-3 stroke-amber-500 fill-amber-100/70 dark:fill-amber-900/30" stroke-width="2.5">
+            <rect x="15" y="14" width="90" height="31" rx="3" />
+          </svg>
+          <h3 class="font-bold text-lg text-slate-900 dark:text-white">Uniform</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Equal probability across an interval. Used in random sampling, hyperparameter search, and simulations.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. 10-Card Formula Cheat Sheet -->
+    <section id="cheatsheet" class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 shadow-lg border border-slate-200 dark:border-slate-800">
+      <div class="text-center max-w-2xl mx-auto mb-6">
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">10-Card Formula Cheat Sheet</h2>
+        <p class="text-slate-600 dark:text-slate-400 mt-1 text-sm">Essential equations for AI / ML statistics at a glance.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-center">
+          <div class="text-xs font-bold uppercase text-blue-600 dark:text-blue-400 mb-1">1. Mean</div>
+          <div class="math-formula text-sm font-semibold">&mu; = (1/n) &Sigma; x<sub>i</sub></div>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-center">
+          <div class="text-xs font-bold uppercase text-blue-600 dark:text-blue-400 mb-1">2. Variance</div>
+          <div class="math-formula text-sm font-semibold">&sigma;&sup2; = (1/n) &Sigma;(x<sub>i</sub> - &mu;)&sup2;</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-center">
+          <div class="text-xs font-bold uppercase text-blue-600 dark:text-blue-400 mb-1">3. Std. Deviation</div>
+          <div class="math-formula text-sm font-semibold">&sigma; = &radic;(&sigma;&sup2;)</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-center">
+          <div class="text-xs font-bold uppercase text-purple-600 dark:text-purple-400 mb-1">4. Accuracy</div>
+          <div class="math-formula text-sm font-semibold">(TP+TN) / Total</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-center">
+          <div class="text-xs font-bold uppercase text-purple-600 dark:text-purple-400 mb-1">5. Precision</div>
+          <div class="math-formula text-sm font-semibold">TP / (TP + FP)</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-center">
+          <div class="text-xs font-bold uppercase text-purple-600 dark:text-purple-400 mb-1">6. Recall</div>
+          <div class="math-formula text-sm font-semibold">TP / (TP + FN)</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-center">
+          <div class="text-xs font-bold uppercase text-purple-600 dark:text-purple-400 mb-1">7. F1-Score</div>
+          <div class="math-formula text-sm font-semibold">2&middot;P&middot;R / (P + R)</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-center">
+          <div class="text-xs font-bold uppercase text-emerald-600 dark:text-emerald-400 mb-1">8. Bayes' Theorem</div>
+          <div class="math-formula text-sm font-semibold">P(X|Y)P(Y) / P(X)</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-center">
+          <div class="text-xs font-bold uppercase text-amber-600 dark:text-amber-400 mb-1">9. Linear Reg.</div>
+          <div class="math-formula text-sm font-semibold">y = X&beta; + &epsilon;</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-center">
+          <div class="text-xs font-bold uppercase text-sky-600 dark:text-sky-400 mb-1">10. Logistic Reg.</div>
+          <div class="math-formula text-sm font-semibold">1 / (1 + e<sup>-(w<sup>T</sup>x+b)</sup>)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Interactive 5-Question Quiz -->
+    <section id="quiz" class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 shadow-lg border border-slate-200 dark:border-slate-800">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Interactive 5-Question Quiz</h2>
+          <p class="text-slate-600 dark:text-slate-400 text-sm">Test your understanding of statistics in AI / ML.</p>
+        </div>
+        <div class="px-4 py-2 rounded-xl bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800 text-sm font-bold text-blue-700 dark:text-blue-300">
+          Score: <span id="quizScore">0</span> / 5
+        </div>
+      </div>
+      <div id="quizContainer" class="space-y-5"></div>
+      <div class="mt-6 flex items-center justify-between flex-wrap gap-3">
+        <div id="quizFinalMsg" class="text-sm font-semibold text-slate-600 dark:text-slate-300">Answer all questions to see your final score.</div>
+        <button id="resetQuizBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-sm font-semibold transition">
+          Reset Quiz
+        </button>
+      </div>
+    </section>
+
+    <!-- 10. Team Members Footer -->
+    <footer class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 shadow-lg border border-slate-200 dark:border-slate-800 text-center">
+      <div class="inline-block px-5 py-1.5 rounded-full bg-purple-100 text-purple-700 dark:bg-purple-900/50 dark:text-purple-300 font-bold text-sm mb-6">
+        Team Members
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+          <div class="font-bold text-slate-900 dark:text-white">Aditya Rajput</div>
+          <div class="text-xs font-mono text-slate-500 dark:text-slate-400 mt-1">PRN: 202601110168</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+          <div class="font-bold text-slate-900 dark:text-white">Kedar Shetkar</div>
+          <div class="text-xs font-mono text-slate-500 dark:text-slate-400 mt-1">PRN: 202601110174</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+          <div class="font-bold text-slate-900 dark:text-white">Om Jiwtode</div>
+          <div class="text-xs font-mono text-slate-500 dark:text-slate-400 mt-1">PRN: 202601110163</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+          <div class="font-bold text-slate-900 dark:text-white">Kunal Deshmukh</div>
+          <div class="text-xs font-mono text-slate-500 dark:text-slate-400 mt-1">PRN: 202601110165</div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // ---------- Dark / Light Mode Toggle ----------
+    const themeToggle = document.getElementById('themeToggle');
+    const themeLabel = document.getElementById('themeLabel');
+    const htmlEl = document.documentElement;
+
+    function updateThemeUI() {
+      const isDark = htmlEl.classList.contains('dark');
+      themeLabel.textContent = isDark ? 'Light' : 'Dark';
+      drawDataChart();
+      drawLinearChart();
+      drawLogisticChart();
+    }
+
+    themeToggle.addEventListener('click', () => {
+      htmlEl.classList.toggle('dark');
+      updateThemeUI();
+    });
+
+    // Helper for responsive high-DPI canvas
+    function setupCanvas(canvas) {
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = Math.max(1, rect.width * dpr);
+      canvas.height = Math.max(1, rect.height * dpr);
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx, w: rect.width, h: rect.height };
+    }
+
+    // ---------- Section 1: Data Analysis Calculator & Bar/Trendline Chart ----------
+    const dataInput = document.getElementById('dataInput');
+    const meanOutput = document.getElementById('meanOutput');
+    const medianOutput = document.getElementById('medianOutput');
+    const countOutput = document.getElementById('countOutput');
+    const dataBarCanvas = document.getElementById('dataBarCanvas');
+
+    function parseNumbers() {
+      return dataInput.value
+        .split(',')
+        .map(s => parseFloat(s.trim()))
+        .filter(n => !isNaN(n));
+    }
+
+    function drawDataChart() {
+      const nums = parseNumbers();
+      const n = nums.length;
+      countOutput.textContent = n;
+      if (n === 0) {
+        meanOutput.textContent = '0.00';
+        medianOutput.textContent = '0.00';
+        return;
+      }
+
+      const mean = nums.reduce((a, b) => a + b, 0) / n;
+      const sorted = [...nums].sort((a, b) => a - b);
+      const mid = Math.floor(n / 2);
+      const median = n % 2 === 0 ? (sorted[mid - 1] + sorted[mid]) / 2 : sorted[mid];
+
+      meanOutput.textContent = mean.toFixed(2);
+      medianOutput.textContent = median.toFixed(2);
+
+      const { ctx, w, h } = setupCanvas(dataBarCanvas);
+      const isDark = htmlEl.classList.contains('dark');
+      ctx.clearRect(0, 0, w, h);
+
+      const pad = 20;
+      const maxVal = Math.max(...nums, 1);
+      const minVal = Math.min(...nums, 0);
+      const range = Math.max(maxVal - minVal, 1);
+      const barW = (w - pad * 2) / n;
+
+      // Bars
+      const pts = [];
+      nums.forEach((v, i) => {
+        const x = pad + i * barW + barW * 0.15;
+        const bw = Math.max(barW * 0.7, 4);
+        const bh = ((v - minVal) / range) * (h - pad * 2);
+        const y = h - pad - bh;
+
+        ctx.fillStyle = isDark ? '#3b82f6' : '#2563eb';
+        ctx.beginPath();
+        ctx.roundRect(x, y, bw, bh, 4);
+        ctx.fill();
+        pts.push({ x: x + bw / 2, y });
+      });
+
+      // Trendline
+      if (pts.length > 1) {
+        ctx.strokeStyle = isDark ? '#fbbf24' : '#f59e0b';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        pts.forEach((p, idx) => (idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+        ctx.stroke();
+      }
+    }
+
+    dataInput.addEventListener('input', drawDataChart);
+    document.getElementById('sampleDataBtn').addEventListener('click', () => {
+      dataInput.value = '14, 21, 18, 29, 35, 40, 38, 52';
+      drawDataChart();
+    });
+
+    // ---------- Section 2: Confusion Matrix Calculator ----------
+    const tpSlider = document.getElementById('tpSlider');
+    const tnSlider = document.getElementById('tnSlider');
+    const fpSlider = document.getElementById('fpSlider');
+    const fnSlider = document.getElementById('fnSlider');
+
+    function updateConfusionMatrix() {
+      const tp = +tpSlider.value;
+      const tn = +tnSlider.value;
+      const fp = +fpSlider.value;
+      const fn = +fnSlider.value;
+
+      document.getElementById('tpVal').textContent = tp;
+      document.getElementById('tnVal').textContent = tn;
+      document.getElementById('fpVal').textContent = fp;
+      document.getElementById('fnVal').textContent = fn;
+
+      const total = tp + tn + fp + fn;
+      const acc = total > 0 ? (tp + tn) / total : 0;
+      const prec = tp + fp > 0 ? tp / (tp + fp) : 0;
+      const rec = tp + fn > 0 ? tp / (tp + fn) : 0;
+      const f1 = prec + rec > 0 ? (2 * prec * rec) / (prec + rec) : 0;
+
+      document.getElementById('accOutput').textContent = (acc * 100).toFixed(1) + '%';
+      document.getElementById('precOutput').textContent = (prec * 100).toFixed(1) + '%';
+      document.getElementById('recOutput').textContent = (rec * 100).toFixed(1) + '%';
+      document.getElementById('f1Output').textContent = (f1 * 100).toFixed(1) + '%';
+    }
+
+    [tpSlider, tnSlider, fpSlider, fnSlider].forEach(el => el.addEventListener('input', updateConfusionMatrix));
+
+    // ---------- Section 3: Bayes' Theorem Calculator ----------
+    const priorInput = document.getElementById('priorInput');
+    const likelihoodInput = document.getElementById('likelihoodInput');
+    const evidenceInput = document.getElementById('evidenceInput');
+    const bayesOutput = document.getElementById('bayesOutput');
+    const bayesNote = document.getElementById('bayesNote');
+
+    function updateBayes() {
+      const py = parseFloat(priorInput.value) || 0;
+      const pxy = parseFloat(likelihoodInput.value) || 0;
+      const px = parseFloat(evidenceInput.value) || 0;
+
+      if (px <= 0) {
+        bayesOutput.textContent = 'N/A';
+        bayesNote.textContent = 'Evidence P(X) must be greater than 0.';
+        return;
+      }
+      const post = (pxy * py) / px;
+      const clamped = Math.min(Math.max(post, 0), 1);
+      bayesOutput.textContent = (clamped * 100).toFixed(1) + '%';
+      bayesNote.textContent = post > 1
+        ? 'Note: Result exceeds 100%; check that P(X) >= P(X|Y)*P(Y).'
+        : 'Updated belief given observed evidence X';
+    }
+
+    [priorInput, likelihoodInput, evidenceInput].forEach(el => el.addEventListener('input', updateBayes));
+
+    // ---------- Regression Visualizers ----------
+    const linSlope = document.getElementById('linSlope');
+    const linInt = document.getElementById('linInt');
+    const linearCanvas = document.getElementById('linearCanvas');
+
+    const samplePts = [
+      { x: -3.5, y: -2.8 }, { x: -2.4, y: -1.9 }, { x: -1.2, y: -0.7 },
+      { x: -0.2, y: 0.4 }, { x: 1.0, y: 0.9 }, { x: 2.1, y: 2.4 }, { x: 3.3, y: 3.0 }
+    ];
+
+    function drawLinearChart() {
+      const m = parseFloat(linSlope.value);
+      const b = parseFloat(linInt.value);
+      document.getElementById('linSlopeVal').textContent = m.toFixed(1);
+      document.getElementById('linIntVal').textContent = b.toFixed(1);
+
+      const { ctx, w, h } = setupCanvas(linearCanvas);
+      const isDark = htmlEl.classList.contains('dark');
+      ctx.clearRect(0, 0, w, h);
+
+      const mapX = x => ((x + 4) / 8) * w;
+      const mapY = y => h - ((y + 4) / 8) * h;
+
+      // Axes
+      ctx.strokeStyle = isDark ? '#475569' : '#cbd5e1';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(0, mapY(0)); ctx.lineTo(w, mapY(0));
+      ctx.moveTo(mapX(0), 0); ctx.lineTo(mapX(0), h);
+      ctx.stroke();
+
+      // Scatter points
+      ctx.fillStyle = isDark ? '#93c5fd' : '#2563eb';
+      samplePts.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(mapX(p.x), mapY(p.y), 4.5, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Regression line
+      ctx.strokeStyle = '#f59e0b';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(mapX(-4), mapY(m * -4 + b));
+      ctx.lineTo(mapX(4), mapY(m * 4 + b));
+      ctx.stroke();
+    }
+
+    [linSlope, linInt].forEach(el => el.addEventListener('input', drawLinearChart));
+
+    const logWeight = document.getElementById('logWeight');
+    const logBias = document.getElementById('logBias');
+    const logisticCanvas = document.getElementById('logisticCanvas');
+
+    function drawLogisticChart() {
+      const weight = parseFloat(logWeight.value);
+      const bias = parseFloat(logBias.value);
+      document.getElementById('logWeightVal').textContent = weight.toFixed(1);
+      document.getElementById('logBiasVal').textContent = bias.toFixed(1);
+
+      const { ctx, w, h } = setupCanvas(logisticCanvas);
+      const isDark = htmlEl.classList.contains('dark');
+      ctx.clearRect(0, 0, w, h);
+
+      const mapX = x => ((x + 6) / 12) * w;
+      const mapY = y => h - 18 - y * (h - 36);
+
+      // Axes & 0.5 threshold line
+      ctx.strokeStyle = isDark ? '#475569' : '#cbd5e1';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(mapX(0), 0); ctx.lineTo(mapX(0), h);
+      ctx.moveTo(0, mapY(0)); ctx.lineTo(w, mapY(0));
+      ctx.moveTo(0, mapY(1)); ctx.lineTo(w, mapY(1));
+      ctx.stroke();
+
+      ctx.setLineDash([5, 5]);
+      ctx.strokeStyle = isDark ? '#64748b' : '#94a3b8';
+      ctx.beginPath();
+      ctx.moveTo(0, mapY(0.5)); ctx.lineTo(w, mapY(0.5));
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Sigmoid curve
+      ctx.strokeStyle = '#0ea5e9';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      for (let i = 0; i <= 120; i++) {
+        const x = -6 + (i / 120) * 12;
+        const y = 1 / (1 + Math.exp(-(weight * x + bias)));
+        if (i === 0) ctx.moveTo(mapX(x), mapY(y));
+        else ctx.lineTo(mapX(x), mapY(y));
+      }
+      ctx.stroke();
+    }
+
+    [logWeight, logBias].forEach(el => el.addEventListener('input', drawLogisticChart));
+
+    // ---------- Interactive 5-Question Quiz ----------
+    const quizData = [
+      {
+        q: '1. Which formula calculates the Mean (average) of a dataset?',
+        options: ['μ = (1/n) · Σ xᵢ', 'σ = √(σ²)', 'TP / (TP + FP)'],
+        answer: 0
+      },
+      {
+        q: '2. In a confusion matrix, which metric is the harmonic mean of Precision and Recall?',
+        options: ['Accuracy', 'F1-Score', 'Variance'],
+        answer: 1
+      },
+      {
+        q: '3. Which theorem updates the probability of a hypothesis given new evidence?',
+        options: ['Linear Regression', 'Uniform Distribution', "Bayes' Theorem"],
+        answer: 2
+      },
+      {
+        q: '4. Which model uses the sigmoid function to output probabilities between 0 and 1?',
+        options: ['Linear Regression', 'Logistic Regression', 'Poisson Distribution'],
+        answer: 1
+      },
+      {
+        q: '5. Which probability distribution is best for counting events in a fixed time interval?',
+        options: ['Normal', 'Poisson', 'Uniform'],
+        answer: 1
+      }
+    ];
+
+    const quizContainer = document.getElementById('quizContainer');
+    const quizScoreEl = document.getElementById('quizScore');
+    const quizFinalMsg = document.getElementById('quizFinalMsg');
+    let quizScore = 0;
+    let answeredCount = 0;
+
+    function renderQuiz() {
+      quizScore = 0;
+      answeredCount = 0;
+      quizScoreEl.textContent = '0';
+      quizFinalMsg.textContent = 'Answer all questions to see your final score.';
+      quizContainer.innerHTML = '';
+
+      quizData.forEach((item, qIdx) => {
+        const card = document.createElement('div');
+        card.className = 'p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3';
+
+        const title = document.createElement('div');
+        title.className = 'font-semibold text-slate-900 dark:text-white text-sm sm:text-base';
+        title.textContent = item.q;
+        card.appendChild(title);
+
+        const btnGroup = document.createElement('div');
+        btnGroup.className = 'grid grid-cols-1 sm:grid-cols-3 gap-2';
+
+        const feedback = document.createElement('div');
+        feedback.className = 'text-xs font-semibold hidden';
+
+        item.options.forEach((opt, oIdx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = opt;
+          btn.className = 'px-3 py-2 rounded-xl text-left sm:text-center text-sm font-medium bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 hover:border-blue-500 transition';
+          btn.addEventListener('click', () => {
+            if (card.dataset.answered) return;
+            card.dataset.answered = 'true';
+            answeredCount++;
+
+            const allBtns = btnGroup.querySelectorAll('button');
+            allBtns.forEach((b, idx) => {
+              b.disabled = true;
+              if (idx === item.answer) {
+                b.className = 'px-3 py-2 rounded-xl text-left sm:text-center text-sm font-semibold bg-emerald-600 text-white border border-emerald-600';
+              } else if (idx === oIdx) {
+                b.className = 'px-3 py-2 rounded-xl text-left sm:text-center text-sm font-semibold bg-rose-600 text-white border border-rose-600';
+              } else {
+                b.className += ' opacity-50';
+              }
+            });
+
+            if (oIdx === item.answer) {
+              quizScore++;
+              feedback.textContent = 'Correct!';
+              feedback.className = 'text-xs font-semibold text-emerald-600 dark:text-emerald-400';
+            } else {
+              feedback.textContent = 'Incorrect. Correct answer: ' + item.options[item.answer];
+              feedback.className = 'text-xs font-semibold text-rose-600 dark:text-rose-400';
+            }
+            quizScoreEl.textContent = quizScore;
+
+            if (answeredCount === quizData.length) {
+              quizFinalMsg.textContent = `Quiz complete! You scored ${quizScore} out of ${quizData.length}.`;
+            }
+          });
+          btnGroup.appendChild(btn);
+        });
+
+        card.appendChild(btnGroup);
+        card.appendChild(feedback);
+        quizContainer.appendChild(card);
+      });
+    }
+
+    document.getElementById('resetQuizBtn').addEventListener('click', renderQuiz);
+
+    // Initialize everything on load and resize
+    window.addEventListener('load', () => {
+      updateConfusionMatrix();
+      updateBayes();
+      drawDataChart();
+      drawLinearChart();
+      drawLogisticChart();
+      renderQuiz();
+    });
+
+    window.addEventListener('resize', () => {
+      drawDataChart();
+      drawLinearChart();
+      drawLogisticChart();
+    });
+  </script>
+</body>
+</html>
